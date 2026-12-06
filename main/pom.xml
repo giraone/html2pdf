@@ -1,0 +1,131 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.giraone.html2pdf</groupId>
+  <artifactId>html2pdf-main</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+
+  <packaging>jar</packaging>
+
+  <name>${project.artifactId}</name>
+  <description>HTML to PDF using different solutions (main cli)</description>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>25</maven.compiler.source>
+    <maven.compiler.release>25</maven.compiler.release>
+    <java.version>${maven.compiler.release}</java.version>
+    <!-- Production dependency versions -->
+    <html2pdf-base.version>0.0.1-SNAPSHOT</html2pdf-base.version>
+    <html2pdf-playwright.version>0.0.1-SNAPSHOT</html2pdf-playwright.version>
+    <html2pdf-flyingsaucer.version>0.0.1-SNAPSHOT</html2pdf-flyingsaucer.version>
+    <!-- Test dependency versions -->
+    <html2pdf-test.version>0.0.1-SNAPSHOT</html2pdf-test.version>
+    <!-- Plugin versions -->
+    <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+    <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
+    <maven-shade-plugin.version>3.6.2</maven-shade-plugin.version>
+    <versions-maven-plugin.version>2.23.0</versions-maven-plugin.version>
+  </properties>
+
+  <dependencies>
+
+    <!-- SLF4J as logging framework -->
+    <dependency>
+      <groupId>com.giraone.html2pdf</groupId>
+      <artifactId>html2pdf-base</artifactId>
+      <version>${html2pdf-base.version}</version>
+    </dependency>
+
+    <!-- TEST dependencies -->
+    <dependency>
+      <groupId>com.giraone.html2pdf</groupId>
+      <artifactId>html2pdf-test</artifactId>
+      <version>${html2pdf-test.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>${project.artifactId}</finalName>
+    <plugins>
+      <!-- Compiler Plugin -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>${maven-compiler-plugin.version}</version>
+        <configuration>
+          <encoding>UTF-8</encoding>
+          <release>${maven.compiler.release}</release>
+          <showDeprecation>true</showDeprecation>
+        </configuration>
+      </plugin>
+
+      <!-- Surefire Plugin for Tests -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>${maven-surefire-plugin.version}</version>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <version>${maven-shade-plugin.version}</version>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals>
+              <goal>shade</goal>
+            </goals>
+            <configuration>
+              <transformers>
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                  <mainClass>com.giraone.html2pdf.HtmlToPdfMainCli</mainClass>
+                </transformer>
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+              </transformers>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- Keep versions up-to-date using mvn versions:update-properties && mvn versions:use-latest-versions -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>versions-maven-plugin</artifactId>
+        <version>${versions-maven-plugin.version}</version>
+        <configuration>
+          <rulesUri>file:///${project.basedir}/mvn-versions-rules.xml</rulesUri>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <id>Playwright</id>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+      </activation>
+      <dependencies>
+        <dependency>
+          <groupId>com.giraone.html2pdf</groupId>
+          <artifactId>html2pdf-playwright</artifactId>
+          <version>${html2pdf-playwright.version}</version>
+        </dependency>
+      </dependencies>
+    </profile>
+
+    <profile>
+      <id>FlyingSaucer</id>
+      <dependencies>
+        <dependency>
+          <groupId>com.giraone.html2pdf</groupId>
+          <artifactId>html2pdf-flyingsaucer</artifactId>
+          <version>${html2pdf-flyingsaucer.version}</version>
+        </dependency>
+      </dependencies>
+    </profile>
+  </profiles>
+</project>
