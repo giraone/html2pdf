@@ -19,6 +19,7 @@
     <html2pdf-base.version>0.0.1-SNAPSHOT</html2pdf-base.version>
     <html2pdf-playwright.version>0.0.1-SNAPSHOT</html2pdf-playwright.version>
     <html2pdf-flyingsaucer.version>0.0.1-SNAPSHOT</html2pdf-flyingsaucer.version>
+    <html2pdf-pd4ml.version>0.0.1-SNAPSHOT</html2pdf-pd4ml.version>
     <!-- Test dependency versions -->
     <html2pdf-test.version>0.0.1-SNAPSHOT</html2pdf-test.version>
     <!-- Plugin versions -->
@@ -104,7 +105,7 @@
 
   <profiles>
     <profile>
-      <id>Playwright</id>
+      <id>playwright</id>
       <activation>
         <activeByDefault>true</activeByDefault>
       </activation>
@@ -118,7 +119,7 @@
     </profile>
 
     <profile>
-      <id>FlyingSaucer</id>
+      <id>flying-saucer</id>
       <dependencies>
         <dependency>
           <groupId>com.giraone.html2pdf</groupId>
@@ -127,5 +128,17 @@
         </dependency>
       </dependencies>
     </profile>
+
+    <profile>
+      <id>pd4ml</id>
+      <dependencies>
+        <dependency>
+          <groupId>com.giraone.html2pdf</groupId>
+          <artifactId>html2pdf-pd4ml</artifactId>
+          <version>${html2pdf-pd4ml.version}</version>
+        </dependency>
+      </dependencies>
+    </profile>
+
   </profiles>
 </project>

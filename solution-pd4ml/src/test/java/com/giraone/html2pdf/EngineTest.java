@@ -16,7 +16,7 @@ public class EngineTest {
 
     @ParameterizedTest
     @CsvSource({
-        "Pd4ml,2.0,PD4ML v.4.0.22,PD4ML v.4.0.22"
+        "Pd4ml,1.5,PD4ML v.4.0.22,PD4ML v.4.0.22"
     })
     public void testHtmlToPdf(String engineName,
                               String expectedPdfVersion,
